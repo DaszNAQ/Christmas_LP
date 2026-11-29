@@ -1,0 +1,162 @@
+/* CÂY 3D */
+.hero_visual {
+  align-content: start;
+}
+
+#tree3d {
+  width: min(100%, 360px);
+  aspect-ratio: 3 / 4;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+/* ĐÈN DÂY */
+.light-string {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  border-top: 2px solid #0d241c;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.bulb {
+  width: 9px;
+  height: 14px;
+  margin-top: 2px;
+  border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+  background: currentColor;
+  box-shadow: 0 0 12px 3px currentColor;
+  animation: bulb_blink 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes bulb_blink {
+  to {
+    opacity: 0.3;
+    box-shadow: 0 0 3px currentColor;
+  }
+}
+
+/* VIỀN TUYẾT */
+.gallery {
+  position: relative;
+}
+
+.snow-edge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 44px;
+  background: currentColor;
+  pointer-events: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 44' preserveAspectRatio='none'%3E%3Cpath d='M0 24C50 2 100 6 150 22S250 44 300 22S375 8 400 24V44H0z'/%3E%3C/svg%3E") bottom left / 400px 44px repeat-x;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 44' preserveAspectRatio='none'%3E%3Cpath d='M0 24C50 2 100 6 150 22S250 44 300 22S375 8 400 24V44H0z'/%3E%3C/svg%3E") bottom left / 400px 44px repeat-x;
+}
+
+.hero_scroll {
+  bottom: 3rem;
+}
+
+/* HỘP QUÀ */
+.gifts {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 1.25rem;
+  margin-top: -2rem;
+  position: relative;
+}
+
+.gift-box {
+  width: 52px;
+  height: 46px;
+  border: 0;
+  border-radius: 6px;
+  background:
+    linear-gradient(90deg, transparent 43%, #ffd166 43% 57%, transparent 57%),
+    linear-gradient(#0000 22%, #0003 22% 28%, #0000 28%),
+    #b23a48;
+  position: relative;
+  transition: transform 200ms ease;
+}
+
+.gift-box:nth-child(2) {
+  width: 66px;
+  height: 56px;
+  background-color: #2f7d5b;
+}
+
+.gift-box:nth-child(3) {
+  background-color: #3d6fa5;
+}
+
+.gift-box::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  width: 26px;
+  height: 11px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at 25% 60%, #ffd166 45%, #0000 48%),
+    radial-gradient(ellipse at 75% 60%, #ffd166 45%, #0000 48%);
+}
+
+.gift-box:hover,
+.gift-box.is-open {
+  transform: translateY(-8px) rotate(-4deg);
+}
+
+.gift-note {
+  min-height: 3.5rem;
+  margin-top: 0.75rem;
+  text-align: center;
+  color: var(--color-champagne);
+}
+
+/* XE TUẦN LỘC */
+.sleigh {
+  position: fixed;
+  top: 14vh;
+  left: 0;
+  width: clamp(180px, 28vw, 300px);
+  color: #c7a66a;
+  pointer-events: none;
+  z-index: 60;
+  visibility: hidden;
+}
+
+.sleigh svg {
+  width: 100%;
+}
+
+.sleigh.is-flying {
+  animation: sleigh_fly 9s linear;
+}
+
+@keyframes sleigh_fly {
+  0% { visibility: visible; transform: translate(-110%, 40px); }
+  50% { visibility: visible; transform: translate(40vw, -20px); }
+  100% { visibility: visible; transform: translate(100vw, 20px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bulb {
+    animation: none;
+  }
+}
+
+/* BỐ CỤC ĐẦU TRANG */
+.hero {
+  padding-block: 4rem 7rem;
+}
+
+@media (max-width: 767px) {
+  .hero_scroll {
+    display: none;
+  }
+}

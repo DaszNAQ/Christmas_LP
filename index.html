@@ -24,9 +24,11 @@
   <link rel="stylesheet" href="./css/layout.css">
   <link rel="stylesheet" href="./css/components.css">
   <link rel="stylesheet" href="./css/animations.css">
+  <link rel="stylesheet" href="./css/festive.css">
 
   <!-- JavaScript -->
   <script defer src="./js/config.js"></script>
+  <script defer src="./js/festive.js"></script>
   <script defer src="./js/countdown.js"></script>
   <script defer src="./js/navigation.js"></script>
   <script defer src="./js/snowfall.js"></script>
@@ -118,9 +120,8 @@
         <!-- Hero Visual -->
         <div class="hero_visual">
           <div class="hero_glow" aria-hidden="true"></div>
-          <img src="./assets/images/Noel-tree.webp"
-            alt="A beautifully decorated Christmas tree surrounded by warm golden lights" class="hero_image"
-            width="1086" height="1448" fetchpriority="high" decoding="async">
+          <canvas id="tree3d" role="img" aria-label="A rotating 3D Christmas tree made of lights">
+          </canvas>
         </div>
       </div>
 
