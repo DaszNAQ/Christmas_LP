@@ -160,3 +160,74 @@
     display: none;
   }
 }
+/* NAVBAR TRÊN ĐIỆN THOẠI */
+.navigation_link[aria-current="true"] {
+  color: var(--color-champagne);
+}
+
+@media (max-width: 767px) {
+  .navigation {
+    top: calc(100% + 1.75rem);
+    left: 1rem;
+    right: 1rem;
+    width: auto;
+    border: 1px solid rgba(199, 166, 106, 0.45);
+    border-radius: 18px;
+    background: linear-gradient(160deg, #1b4637, #11261f);
+    box-shadow: 0 0 0 100vmax rgba(3, 10, 8, 0.6);
+    clip-path: inset(-100vmax);
+  }
+
+  .navigation_list {
+    align-items: right;
+    gap: 0.25rem;
+    padding: 0.6rem;
+  }
+
+  .navigation_link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 52px;
+    padding: 0 1rem;
+    border-radius: 12px;
+    font-size: 1.05rem;
+  }
+
+  .navigation_link::after {
+    position: static;
+    width: 14px;
+    height: 14px;
+    background-color: var(--color-champagne);
+    -webkit-mask: var(--icon-star) center / contain no-repeat;
+    mask: var(--icon-star) center / contain no-repeat;
+    opacity: 0;
+    transform: none;
+  }
+
+  .navigation_link:hover::after,
+  .navigation_link:focus-visible::after {
+    transform: none;
+  }
+
+  .navigation_link:active,
+  .navigation_link[aria-current="true"] {
+    background: rgba(199, 166, 106, 0.16);
+  }
+
+  .navigation_link[aria-current="true"]::after {
+    opacity: 1;
+  }
+
+  .menu-toggle[aria-expanded="true"] .menu-toggle_line:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded="true"] .menu-toggle_line:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-toggle[aria-expanded="true"] .menu-toggle_line:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+}

@@ -61,6 +61,27 @@ function initNavigation() {
     }
 
     setMenuState(false);
+      // Đánh dấu mục đang xem
+  const links = [...navigation.querySelectorAll('a[href^="#"]')];
+
+  function markCurrentSection() {
+    let current = links[0];
+
+    links.forEach((link) => {
+      const section = document.querySelector(link.getAttribute("href"));
+
+      if (section && section.getBoundingClientRect().top <= window.innerHeight / 3) {
+        current = link;
+      }
+    });
+
+    links.forEach((link) => {
+      link.setAttribute("aria-current", String(link === current));
+    });
+  }
+
+  window.addEventListener("scroll", markCurrentSection, { passive: true });
+  markCurrentSection();
   }
 
   function handleKeydown(event) {
