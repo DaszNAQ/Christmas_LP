@@ -1,4 +1,4 @@
-// Hiệu ứng Noel: cây 3D, đèn dây, viền tuyết, hộp quà, xe tuần lộc
+// Effect Noel
 (function () {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const COLORS = ["#ff5a5f", "#ffd166", "#6ec6ff", "#7bed9f"];
@@ -10,7 +10,7 @@
     return node;
   }
 
-  /* 1. CÂY THÔNG HẠT SÁNG 3D */
+  /* 1. Glowing-Seed Pine Tree 3D */
   function initTree() {
     const canvas = document.getElementById("tree3d");
     if (!canvas) return;
@@ -19,8 +19,8 @@
     const total = window.innerWidth < 768 ? 1100 : 1800;
 
     for (let i = 0; i < total; i++) {
-      const h = 1 - Math.sqrt(Math.random()); // 0 = gốc, 1 = ngọn
-      const tier = 1 - ((h * 6) % 1) * 0.35; // tạo từng tầng lá
+      const h = 1 - Math.sqrt(Math.random()); 
+      const tier = 1 - ((h * 6) % 1) * 0.35; 
       const radius = (1 - h) * tier * (0.55 + Math.random() * 0.45);
       const light = Math.random() < 0.09;
       points.push({
@@ -32,7 +32,7 @@
         light
       });
     }
-    // Dây kim tuyến xoắn quanh cây
+    // Tinsel Wrapped Around The Tree
     for (let i = 0; i < 220; i++) {
       const h = i / 230;
       points.push({ a: h * Math.PI * 11, r: (1 - h) * 1.02, h, size: 1.5, color: "#ffe8a3" });
@@ -148,7 +148,7 @@
     update();
   }
 
-  /* 2. ĐÈN DÂY */
+  /* 2. Light */
   function initLights() {
     const header = document.getElementById("site-header");
     if (!header) return;
@@ -162,7 +162,7 @@
     }
   }
 
-  /* 3. VIỀN TUYẾT: màu viền = màu của phần phía dưới */
+  /* 3. Snow Edges: color of the edge = color of the bottom part */
   function initSnowEdges() {
     [
       [".hero", "#f5efe2"],
@@ -178,7 +178,7 @@
     });
   }
 
-  /* 4. HỘP QUÀ DƯỚI GỐC CÂY */
+  /* 4. Gifts Under the Tree */
   function initGifts() {
     const visual = document.querySelector(".hero_visual");
     if (!visual) return;
@@ -204,7 +204,7 @@
     });
   }
 
-  /* 5. XE TUẦN LỘC BAY NGANG */
+  /* 5. Sleigh Flying Across the Sky */
   function initSleigh() {
     if (reduced) return;
     const deer = (x) => `
